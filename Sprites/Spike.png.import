@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://07dgi5wx158b"
-path="res://.godot/imported/TempTiles.png-7223baeaa2c2c1245576bad263b1a928.ctex"
+uid="uid://pgrgwoegkpjq"
+path="res://.godot/imported/Spike.png-b61e573f8651e478982148589351f8d1.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://TempTiles.png"
-dest_files=["res://.godot/imported/TempTiles.png-7223baeaa2c2c1245576bad263b1a928.ctex"]
+source_file="res://Sprites/Spike.png"
+dest_files=["res://.godot/imported/Spike.png-b61e573f8651e478982148589351f8d1.ctex"]
 
 [params]
 

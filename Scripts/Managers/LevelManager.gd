@@ -4,6 +4,8 @@ var current_level_scene: Node2D
 
 var level_transition: bool = false
 
+var checkpoint_pos: Vector2
+
 #Left, Right, Up, Down
 var room_bounds: Array = []
 

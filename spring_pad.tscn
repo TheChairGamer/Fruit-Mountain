@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://dqf52c58w88v8"]
+
+[ext_resource type="Texture2D" uid="uid://d11y38lg54al" path="res://Sprites/SpringPad.png" id="1_kvtrq"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hqh25"]
+size = Vector2(16, 6)
+
+[node name="SpringPad" type="Area2D" unique_id=1002176371 groups=["SpringPad"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=908916009]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_hqh25")
+
+[node name="SpringPad" type="Sprite2D" parent="." unique_id=1438637975]
+position = Vector2(0, -4)
+texture = ExtResource("1_kvtrq")

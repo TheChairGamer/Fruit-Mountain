@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dehovymt30bvj"]
 
-[ext_resource type="Script" uid="uid://ca5440fkbalix" path="res://orange.gd" id="1_vnrxy"]
+[ext_resource type="Script" uid="uid://ca5440fkbalix" path="res://Scripts/orange.gd" id="1_vnrxy"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hqh25"]
 size = Vector2(14, 14)

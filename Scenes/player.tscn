@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://bmtjnc7a35ggg"]
+
+[ext_resource type="Script" uid="uid://ctu1dvuogayal" path="res://Scripts/player.gd" id="1_v0iea"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eesb3"]
+size = Vector2(8, 14)
+
+[node name="Player" type="CharacterBody2D" unique_id=720876995]
+collision_mask = 2
+floor_constant_speed = true
+floor_snap_length = 8.0
+script = ExtResource("1_v0iea")
+
+[node name="PlayerCollision" type="CollisionShape2D" parent="." unique_id=1119616925]
+shape = SubResource("RectangleShape2D_eesb3")
+
+[node name="PlayerArea" type="Area2D" parent="." unique_id=2034149377]
+
+[node name="PlayerCollision2" type="CollisionShape2D" parent="PlayerArea" unique_id=184400106]
+shape = SubResource("RectangleShape2D_eesb3")
+
+[connection signal="area_entered" from="PlayerArea" to="." method="_on_player_area_area_entered"]

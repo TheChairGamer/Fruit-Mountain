@@ -13,14 +13,13 @@ var current_state = "idle"
 var current_effect = "none"
 
 func _ready() -> void:
+	LevelManager.checkpoint_pos = position
 	for i in CollectableManager.player_last_pos_size:
 		CollectableManager.player_last_position.append(position)
 
 func _physics_process(delta: float) -> void:
 	if LevelManager.level_transition:
 		return
-	
-	#print(CollectableManager.collectables)
 	
 	if !is_on_floor() or dir != 0:
 		if CollectableManager.player_last_position.size() == CollectableManager.player_last_pos_size:
@@ -104,3 +103,15 @@ func jump():
 		velocity.y = -jump_height
 	move_and_slide()
 	current_state = "fall"
+
+func dead():
+	await get_tree().create_timer(0.5).timeout
+	current_state = "idle"
+	position = LevelManager.checkpoint_pos
+
+func _on_player_area_area_entered(area: Area2D) -> void:
+	if area.is_in_group("Spike"):
+		current_state = "dead"
+		dead()
+	if area.is_in_group("SpringPad"):
+		velocity.y = -jump_height * 1.5
