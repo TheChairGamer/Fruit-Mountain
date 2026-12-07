@@ -43,3 +43,5 @@ zoom = Vector2(3, 3)
 [node name="Rooms" type="Node2D" parent="." unique_id=587513375]
 
 [node name="Fruits" type="Node2D" parent="." unique_id=2048491206]
+
+[node name="Checkpoints" type="Node2D" parent="." unique_id=538367558]

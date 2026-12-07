@@ -1,10 +1,15 @@
 extends Node
 
 var current_level_scene: Node2D
+var current_room: RoomArea
 
 var level_transition: bool = false
 
 var checkpoint_pos: Vector2
+
+var player_dead: bool = false
+
+var room_entered_dir: String = "Left"
 
 #Left, Right, Up, Down
 var room_bounds: Array = []

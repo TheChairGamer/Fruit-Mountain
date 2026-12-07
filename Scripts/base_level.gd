@@ -15,10 +15,9 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	if LevelManager.level_transition:
-		float_limits[0] = lerpf(float_limits[0], LevelManager.room_bounds[0], 0.2)
-		float_limits[1] = lerpf(float_limits[1], LevelManager.room_bounds[1], 0.2)
-		float_limits[2] = lerpf(float_limits[2], LevelManager.room_bounds[2], 0.2)
-		float_limits[3] = lerpf(float_limits[3], LevelManager.room_bounds[3], 0.2)
+		for i in 4:
+			float_limits[i] = lerpf(float_limits[i], LevelManager.room_bounds[i], 0.3)
+		print(roundi(float_limits[0]))
 		$Player/Camera2D.limit_left = roundi(float_limits[0])
 		$Player/Camera2D.limit_right = roundi(float_limits[1])
 		$Player/Camera2D.limit_top = roundi(float_limits[2])
@@ -39,6 +38,14 @@ func _process(_delta: float) -> void:
 		or $Player/Camera2D.limit_top != LevelManager.room_bounds[2] \
 		or $Player/Camera2D.limit_bottom != LevelManager.room_bounds[3]:
 			LevelManager.level_transition = true
+			if !float_limits.is_empty():
+				if LevelManager.player_dead:
+					LevelManager.player_dead = false
+					return
+				float_limits[0] = round($Player.position.x) - 200
+				float_limits[1] = round($Player.position.x) + 200
+				#float_limits[2] = round($Player.position.y) - 115
+				#float_limits[3] = round($Player.position.y) + 115
 
 func check_camera_limit(limit, room_bound_id):
 	return limit == LevelManager.room_bounds[room_bound_id]

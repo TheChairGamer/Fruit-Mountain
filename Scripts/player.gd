@@ -12,6 +12,8 @@ var jump_height: float = 185
 var current_state = "idle"
 var current_effect = "none"
 
+var jumped: bool = false
+
 func _ready() -> void:
 	LevelManager.checkpoint_pos = position
 	for i in CollectableManager.player_last_pos_size:
@@ -20,6 +22,8 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	if LevelManager.level_transition:
 		return
+	
+	print(LevelManager.room_entered_dir)
 	
 	if !is_on_floor() or dir != 0:
 		if CollectableManager.player_last_position.size() == CollectableManager.player_last_pos_size:
@@ -89,6 +93,9 @@ func fall():
 			current_state = "idle"
 		else:
 			current_state = "walk"
+	if Input.is_action_just_released("Jump") and jumped and velocity.y < 0:
+		jumped = false
+		velocity.y /= 2
 	if Input.is_action_just_pressed("Jump") and CollectableManager.collectables.size() > 0:
 		if CollectableManager.collectables[0] is Banana:
 			CollectableManager.collectables.remove_at(0)
@@ -102,10 +109,12 @@ func jump():
 	else:
 		velocity.y = -jump_height
 	move_and_slide()
+	jumped = true
 	current_state = "fall"
 
 func dead():
 	await get_tree().create_timer(0.5).timeout
+	LevelManager.player_dead = true
 	current_state = "idle"
 	position = LevelManager.checkpoint_pos
 
@@ -115,3 +124,9 @@ func _on_player_area_area_entered(area: Area2D) -> void:
 		dead()
 	if area.is_in_group("SpringPad"):
 		velocity.y = -jump_height * 1.5
+
+func _on_player_area_area_exited(area: Area2D) -> void:
+	if area is RoomArea:
+		if position.y > LevelManager.room_bounds[3]:
+			current_state = "dead"
+			dead()
