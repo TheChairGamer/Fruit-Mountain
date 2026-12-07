@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://w2vkq12ka7xb"]
+
+[ext_resource type="Script" uid="uid://cebj4r5leer5i" path="res://base_fruit.gd" id="1_gt37k"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hqh25"]
+size = Vector2(12, 12)
+
+[node name="BaseFruit" type="Area2D" unique_id=482674478]
+collision_layer = 0
+script = ExtResource("1_gt37k")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1384614388]
+shape = SubResource("RectangleShape2D_hqh25")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

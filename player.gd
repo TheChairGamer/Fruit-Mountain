@@ -10,10 +10,25 @@ var gravity: float = 10
 var jump_height: float = 185
 
 var current_state = "idle"
+var current_effect = "none"
 
-func _physics_process(_delta: float) -> void:
+func _ready() -> void:
+	for i in CollectableManager.player_last_pos_size:
+		CollectableManager.player_last_position.append(position)
+
+func _physics_process(delta: float) -> void:
 	if LevelManager.level_transition:
 		return
+	
+	#print(CollectableManager.collectables)
+	
+	if !is_on_floor() or dir != 0:
+		if CollectableManager.player_last_position.size() == CollectableManager.player_last_pos_size:
+			for i in CollectableManager.player_last_pos_size - 1:
+				CollectableManager.player_last_position[i] = CollectableManager.player_last_position[i + 1]
+			CollectableManager.player_last_position[CollectableManager.player_last_pos_size - 1] = position
+		else:
+			CollectableManager.player_last_position.append(position)
 	
 	dir = Input.get_axis("Left", "Right")
 	if dir != 0:
@@ -28,6 +43,17 @@ func _physics_process(_delta: float) -> void:
 			fall()
 		"jump":
 			jump()
+	
+	if is_on_floor() and CollectableManager.collectables.size() > 0:
+		if CollectableManager.orange_collect_cooldown < 0:
+			if CollectableManager.collectables[0] is Orange:
+				CollectableManager.orange_collect_cooldown = CollectableManager.max_orange_collect_cooldown
+				CollectableManager.collectables[0].queue_free()
+				CollectableManager.collectables.remove_at(0)
+		else:
+			CollectableManager.orange_collect_cooldown -= delta
+	if !is_on_floor():
+		CollectableManager.orange_collect_cooldown = CollectableManager.max_orange_collect_cooldown
 
 func idle():
 	velocity.x = lerp(velocity.x, 0.0, 0.75)
@@ -64,8 +90,17 @@ func fall():
 			current_state = "idle"
 		else:
 			current_state = "walk"
+	if Input.is_action_just_pressed("Jump") and CollectableManager.collectables.size() > 0:
+		if CollectableManager.collectables[0] is Banana:
+			CollectableManager.collectables.remove_at(0)
+			current_state = "jump"
+			current_effect = "banana"
 
 func jump():
-	velocity.y = -jump_height
+	if current_effect == "banana":
+		velocity.y = -jump_height * 1.5
+		current_effect = "none"
+	else:
+		velocity.y = -jump_height
 	move_and_slide()
 	current_state = "fall"

@@ -17,6 +17,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 LevelManager="*uid://cyhebvtjqhvxo"
+CollectableManager="*uid://dbc5p84rcd2k2"
 
 [display]
 

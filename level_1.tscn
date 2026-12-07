@@ -2,6 +2,8 @@
 
 [ext_resource type="PackedScene" uid="uid://cxege733p6pi4" path="res://base_level.tscn" id="1_3hls8"]
 [ext_resource type="PackedScene" uid="uid://bfthnp8pq5hx5" path="res://room_area.tscn" id="2_hbghi"]
+[ext_resource type="PackedScene" uid="uid://dehovymt30bvj" path="res://orange.tscn" id="3_hn12h"]
+[ext_resource type="PackedScene" uid="uid://c4jrtt0lf73oh" path="res://banana.tscn" id="4_ihfcg"]
 
 [node name="Level1" unique_id=326816308 instance=ExtResource("1_3hls8")]
 
@@ -16,3 +18,12 @@ position = Vector2(-260, -135)
 
 [node name="RoomArea2" parent="Rooms" parent_id_path=PackedInt32Array(587513375) index="1" unique_id=681819486 instance=ExtResource("2_hbghi")]
 position = Vector2(126, -214)
+
+[node name="Orange" parent="." index="3" unique_id=21391355 instance=ExtResource("3_hn12h")]
+position = Vector2(34, -31)
+
+[node name="Orange2" parent="." index="4" unique_id=144452781 instance=ExtResource("3_hn12h")]
+position = Vector2(47, -58)
+
+[node name="Banana" parent="." index="5" unique_id=230395326 instance=ExtResource("4_ihfcg")]
+position = Vector2(70, -34)

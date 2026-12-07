@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://c4jrtt0lf73oh"]
+
+[ext_resource type="Script" uid="uid://8kjfn5n6aqy8" path="res://banana.gd" id="1_mb6cj"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hqh25"]
+size = Vector2(14, 14)
+
+[node name="Banana" type="Area2D" unique_id=230395326]
+script = ExtResource("1_mb6cj")
+metadata/_custom_type_script = "uid://cebj4r5leer5i"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=833076372]
+shape = SubResource("RectangleShape2D_hqh25")
