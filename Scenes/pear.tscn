@@ -1,9 +1,25 @@
 [gd_scene format=3 uid="uid://ccv6x282mmune"]
 
 [ext_resource type="Script" uid="uid://dvefi1ab4tcon" path="res://pear.gd" id="1_262cy"]
+[ext_resource type="Texture2D" uid="uid://2g0s0akuvjo7" path="res://Fruits.png" id="2_4xotf"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hqh25"]
 size = Vector2(14, 14)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o418y"]
+atlas = ExtResource("2_4xotf")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hqh25"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o418y")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
 
 [node name="Pear" type="Area2D" unique_id=1171629274]
 script = ExtResource("1_262cy")
@@ -11,3 +27,7 @@ metadata/_custom_type_script = "uid://cebj4r5leer5i"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1337101804]
 shape = SubResource("RectangleShape2D_hqh25")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1876514837]
+sprite_frames = SubResource("SpriteFrames_hqh25")
+autoplay = "default"

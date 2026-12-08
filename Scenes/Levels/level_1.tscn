@@ -90,7 +90,7 @@ position = Vector2(3632, -840)
 position = Vector2(3528, -1232)
 
 [node name="Banana" parent="Fruits" parent_id_path=PackedInt32Array(2048491206) index="5" unique_id=230395326 instance=ExtResource("4_cyadu")]
-position = Vector2(3168, -304)
+position = Vector2(3480, -424)
 
 [node name="Banana2" parent="Fruits" parent_id_path=PackedInt32Array(2048491206) index="6" unique_id=2053117516 instance=ExtResource("4_cyadu")]
 position = Vector2(2808, -520)

@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://2duun3ggslqu"]
+
+[ext_resource type="Script" uid="uid://2bal27ajy3yv" path="res://watering_can.gd" id="1_7q057"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hqh25"]
+size = Vector2(14, 14)
+
+[node name="WateringCan" type="Area2D" unique_id=606326994]
+script = ExtResource("1_7q057")
+metadata/_custom_type_script = "uid://cebj4r5leer5i"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1695345071]
+shape = SubResource("RectangleShape2D_hqh25")

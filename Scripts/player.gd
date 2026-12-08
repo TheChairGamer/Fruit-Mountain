@@ -9,6 +9,11 @@ var run_speed: float = 140
 var gravity: float = 10
 var jump_height: float = 185
 
+var max_coyote_jump = 8
+var coyote_jump = 0
+var max_buffer_jump = 8
+var buffer_jump = 0
+
 var current_state = "idle"
 var current_effect = "none"
 
@@ -20,6 +25,11 @@ func _ready() -> void:
 		CollectableManager.player_last_position.append(position)
 
 func _physics_process(delta: float) -> void:
+	if coyote_jump > 0:
+		coyote_jump -= 1
+	if buffer_jump > 0:
+		buffer_jump -= 1
+	
 	if LevelManager.level_transition:
 		if LevelManager.room_entered_dir == "Up":
 			current_state = "jump"
@@ -80,6 +90,7 @@ func idle():
 	if dir != 0:
 		current_state = "walk"
 	if !is_on_floor():
+		coyote_jump = max_coyote_jump
 		current_state = "fall"
 	if Input.is_action_just_pressed("Jump"):
 		current_state = "jump"
@@ -93,6 +104,7 @@ func walk():
 	if dir == 0:
 		current_state = "idle"
 	if !is_on_floor():
+		coyote_jump = max_coyote_jump
 		current_state = "fall"
 	if Input.is_action_just_pressed("Jump"):
 		current_state = "jump"
@@ -109,10 +121,15 @@ func fall():
 			current_state = "idle"
 		else:
 			current_state = "walk"
+		if buffer_jump > 0:
+			current_state = "jump"
 	if Input.is_action_just_released("Jump") and jumped and velocity.y < 0:
 		jumped = false
 		velocity.y /= 2
-	if Input.is_action_just_pressed("Jump") and CollectableManager.collectables.size() > 0:
+	if Input.is_action_just_pressed("Jump"):
+		if coyote_jump > 0:
+			current_state = "jump"
+			return
 		if CollectableManager.collectables.size() > 0 and CollectableManager.collectables[0] is Banana:
 			CollectableManager.collectables.remove_at(0)
 			current_state = "jump"
@@ -134,6 +151,7 @@ func fall():
 			current_state = "jump"
 			current_effect = "kiwi"
 			return
+		buffer_jump = max_buffer_jump
 
 func jump():
 	if current_effect == "banana":
@@ -166,8 +184,6 @@ func dash():
 		velocity.y = 0
 	constant_velocity = velocity
 	for i in 30:
-		if is_on_floor():
-			continue
 		velocity = constant_velocity
 		move_and_slide()
 		await get_tree().create_timer(0.01).timeout
