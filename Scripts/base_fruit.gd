@@ -38,7 +38,7 @@ func _process(delta: float) -> void:
 
 func on_body_entered(body: Node2D) -> void:
 	if body is Player:
-		if !CollectableManager.collectables.is_empty() and CollectableManager.collectables[0] is WateringCan:
+		if !CollectableManager.collectables.is_empty() and needs_water and CollectableManager.collectables[0] is WateringCan:
 			CollectableManager.collectables[0].queue_free()
 			CollectableManager.collectables.remove_at(0)
 			needs_water = false

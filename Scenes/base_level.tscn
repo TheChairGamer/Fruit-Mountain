@@ -52,9 +52,6 @@ script = ExtResource("1_eesb3")
 [node name="TileMap" type="TileMapLayer" parent="." unique_id=2033371003]
 tile_set = SubResource("TileSet_hqh25")
 
-[node name="TileMapSecret" type="TileMapLayer" parent="." unique_id=1054146208 groups=["TileMapSecret"]]
-tile_set = SubResource("TileSet_cyadu")
-
 [node name="Rooms" type="Node2D" parent="." unique_id=587513375]
 
 [node name="Fruits" type="Node2D" parent="." unique_id=2048491206]
@@ -65,3 +62,6 @@ tile_set = SubResource("TileSet_cyadu")
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=1780359644]
 zoom = Vector2(3, 3)
+
+[node name="TileMapSecret" type="TileMapLayer" parent="." unique_id=1054146208 groups=["TileMapSecret"]]
+tile_set = SubResource("TileSet_cyadu")
