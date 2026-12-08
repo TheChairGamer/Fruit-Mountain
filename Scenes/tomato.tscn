@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://bhivqyl8wlme4"]
+
+[ext_resource type="Script" uid="uid://b07ek0vcir0ib" path="res://tomato.gd" id="1_ho7p5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hqh25"]
+size = Vector2(14, 14)
+
+[node name="Tomato" type="Area2D" unique_id=2037031521]
+script = ExtResource("1_ho7p5")
+metadata/_custom_type_script = "uid://cebj4r5leer5i"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1228928448]
+shape = SubResource("RectangleShape2D_hqh25")

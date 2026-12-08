@@ -11,6 +11,8 @@ var player_dead: bool = false
 
 var room_entered_dir: String = "Left"
 
+var can_break_blocks: bool = false
+
 #Left, Right, Up, Down
 var room_bounds: Array = []
 

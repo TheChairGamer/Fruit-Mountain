@@ -5,6 +5,8 @@
 [ext_resource type="PackedScene" uid="uid://bmtjnc7a35ggg" path="res://Scenes/player.tscn" id="2_5vx1e"]
 [ext_resource type="PackedScene" uid="uid://bvx8yl8unwu15" path="res://spike.tscn" id="3_l7ey7"]
 [ext_resource type="PackedScene" uid="uid://dqf52c58w88v8" path="res://spring_pad.tscn" id="4_0f2sa"]
+[ext_resource type="PackedScene" uid="uid://cadph75crv3xj" path="res://semi_solid.tscn" id="5_sur3v"]
+[ext_resource type="PackedScene" uid="uid://ci262vkiiuj28" path="res://Scenes/breakable_block.tscn" id="6_4rblm"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_5vx1e"]
 texture = ExtResource("1_bo3yr")
@@ -21,6 +23,8 @@ scenes/1/scene = ExtResource("3_l7ey7")
 [sub_resource type="TileSetScenesCollectionSource" id="TileSetScenesCollectionSource_sur3v"]
 resource_name = "Gimmicks"
 scenes/1/scene = ExtResource("4_0f2sa")
+scenes/2/scene = ExtResource("5_sur3v")
+scenes/3/scene = ExtResource("6_4rblm")
 
 [sub_resource type="TileSet" id="TileSet_hqh25"]
 tile_size = Vector2i(8, 8)
@@ -29,19 +33,35 @@ sources/0 = SubResource("TileSetAtlasSource_5vx1e")
 sources/1 = SubResource("TileSetScenesCollectionSource_0f2sa")
 sources/2 = SubResource("TileSetScenesCollectionSource_sur3v")
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_sur3v"]
+texture = ExtResource("1_bo3yr")
+texture_region_size = Vector2i(8, 8)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-4, -4, 4, -4, 4, 4, -4, 4)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(4, -4, 4, 4, -4, 4)
+
+[sub_resource type="TileSet" id="TileSet_cyadu"]
+tile_size = Vector2i(8, 8)
+physics_layer_0/collision_layer = 4
+sources/0 = SubResource("TileSetAtlasSource_sur3v")
+
 [node name="BaseLevel" type="Node2D" unique_id=326816308]
 script = ExtResource("1_eesb3")
 
 [node name="TileMap" type="TileMapLayer" parent="." unique_id=2033371003]
 tile_set = SubResource("TileSet_hqh25")
 
-[node name="Player" parent="." unique_id=720876995 instance=ExtResource("2_5vx1e")]
-
-[node name="Camera2D" type="Camera2D" parent="Player" unique_id=1780359644]
-zoom = Vector2(3, 3)
+[node name="TileMapSecret" type="TileMapLayer" parent="." unique_id=1054146208 groups=["TileMapSecret"]]
+tile_set = SubResource("TileSet_cyadu")
 
 [node name="Rooms" type="Node2D" parent="." unique_id=587513375]
 
 [node name="Fruits" type="Node2D" parent="." unique_id=2048491206]
 
 [node name="Checkpoints" type="Node2D" parent="." unique_id=538367558]
+
+[node name="Player" parent="." unique_id=720876995 instance=ExtResource("2_5vx1e")]
+
+[node name="Camera2D" type="Camera2D" parent="Player" unique_id=1780359644]
+zoom = Vector2(3, 3)

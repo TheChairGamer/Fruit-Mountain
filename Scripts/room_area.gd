@@ -12,8 +12,12 @@ func _process(_delta: float) -> void:
 func _on_body_entered(body: Node2D) -> void:
 	if body is Player:
 		LevelManager.current_room = self
-		if body.position.x < position.x + (width * 4):
+		if body.position.y < position.y:
+			LevelManager.room_entered_dir = "Down"
+		elif body.position.y > position.y + (height * 8):
+			LevelManager.room_entered_dir = "Up"
+		elif body.position.x < position.x + (width * 4):
 			LevelManager.room_entered_dir = "Right"
-		elif body.position.x > position.x + (width * 4):
+		elif body.position.x > position.x:
 			LevelManager.room_entered_dir = "Left"
 		LevelManager.room_bounds = [position.x, position.x + (width * 8), position.y, position.y + (height * 8)]

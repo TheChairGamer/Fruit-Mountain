@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://cadph75crv3xj"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hqh25"]
+size = Vector2(8, 8)
+
+[node name="SemiSolid" type="StaticBody2D" unique_id=233027958]
+collision_layer = 2
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1255966416]
+shape = SubResource("RectangleShape2D_hqh25")
+one_way_collision = true

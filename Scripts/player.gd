@@ -21,9 +21,24 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	if LevelManager.level_transition:
+		if LevelManager.room_entered_dir == "Up":
+			current_state = "jump"
 		return
 	
-	print(LevelManager.room_entered_dir)
+	if current_effect == "tomato":
+		LevelManager.can_break_blocks = true
+		if is_on_floor():
+			LevelManager.can_break_blocks = false
+			gravity = 10
+			current_effect = "none"
+	if current_effect == "kiwi":
+		LevelManager.can_break_blocks = true
+		if is_on_floor():
+			LevelManager.can_break_blocks = false
+			gravity = 10
+			current_effect = "none"
+	
+	set_collision_mask_value(4, !LevelManager.can_break_blocks)
 	
 	if !is_on_floor() or dir != 0:
 		if CollectableManager.player_last_position.size() == CollectableManager.player_last_pos_size:
@@ -51,6 +66,7 @@ func _physics_process(delta: float) -> void:
 		if CollectableManager.orange_collect_cooldown < 0:
 			if CollectableManager.collectables[0] is Orange:
 				CollectableManager.orange_collect_cooldown = CollectableManager.max_orange_collect_cooldown
+				CollectableManager.level_oranges += 1
 				CollectableManager.collectables[0].queue_free()
 				CollectableManager.collectables.remove_at(0)
 		else:
@@ -97,15 +113,35 @@ func fall():
 		jumped = false
 		velocity.y /= 2
 	if Input.is_action_just_pressed("Jump") and CollectableManager.collectables.size() > 0:
-		if CollectableManager.collectables[0] is Banana:
+		if CollectableManager.collectables.size() > 0 and CollectableManager.collectables[0] is Banana:
 			CollectableManager.collectables.remove_at(0)
 			current_state = "jump"
 			current_effect = "banana"
+			return
+		if CollectableManager.collectables.size() > 0 and CollectableManager.collectables[0] is Pear:
+			CollectableManager.collectables.remove_at(0)
+			current_state = "dash"
+			dash()
+			return
+		if CollectableManager.collectables.size() > 0 and CollectableManager.collectables[0] is Tomato:
+			CollectableManager.collectables.remove_at(0)
+			current_state = "ground_pound"
+			current_effect = "tomato"
+			ground_pound()
+			return
+		if CollectableManager.collectables.size() > 0 and CollectableManager.collectables[0] is Kiwi:
+			CollectableManager.collectables.remove_at(0)
+			current_state = "jump"
+			current_effect = "kiwi"
+			return
 
 func jump():
 	if current_effect == "banana":
 		velocity.y = -jump_height * 1.5
 		current_effect = "none"
+	elif current_effect == "kiwi":
+		gravity = 3
+		velocity.y = -jump_height * 0.75
 	else:
 		velocity.y = -jump_height
 	move_and_slide()
@@ -113,10 +149,39 @@ func jump():
 	current_state = "fall"
 
 func dead():
+	CollectableManager.collectables.clear()
 	await get_tree().create_timer(0.5).timeout
 	LevelManager.player_dead = true
 	current_state = "idle"
 	position = LevelManager.checkpoint_pos
+
+func dash():
+	var constant_velocity = velocity
+	LevelManager.can_break_blocks = true
+	if Input.get_axis("Up", "Down") == -1:
+		velocity.x = 0
+		velocity.y = -150
+	else:
+		velocity.x = facing * 150
+		velocity.y = 0
+	constant_velocity = velocity
+	for i in 30:
+		if is_on_floor():
+			continue
+		velocity = constant_velocity
+		move_and_slide()
+		await get_tree().create_timer(0.01).timeout
+	velocity /= 2
+	current_state = "fall"
+	LevelManager.can_break_blocks = false
+
+func ground_pound():
+	velocity = Vector2.ZERO
+	move_and_slide()
+	await get_tree().create_timer(0.25).timeout
+	velocity.y = 25
+	gravity = 15
+	current_state = "fall"
 
 func _on_player_area_area_entered(area: Area2D) -> void:
 	if area.is_in_group("Spike"):
@@ -130,3 +195,11 @@ func _on_player_area_area_exited(area: Area2D) -> void:
 		if position.y > LevelManager.room_bounds[3]:
 			current_state = "dead"
 			dead()
+
+func _on_player_area_body_entered(body: Node2D) -> void:
+	if body.is_in_group("TileMapSecret"):
+		body.modulate.a = 0.5
+
+func _on_player_area_body_exited(body: Node2D) -> void:
+	if body.is_in_group("TileMapSecret"):
+		body.modulate.a = 1

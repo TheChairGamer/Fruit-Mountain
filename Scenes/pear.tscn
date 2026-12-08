@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://ccv6x282mmune"]
+
+[ext_resource type="Script" uid="uid://dvefi1ab4tcon" path="res://pear.gd" id="1_262cy"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hqh25"]
+size = Vector2(14, 14)
+
+[node name="Pear" type="Area2D" unique_id=1171629274]
+script = ExtResource("1_262cy")
+metadata/_custom_type_script = "uid://cebj4r5leer5i"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1337101804]
+shape = SubResource("RectangleShape2D_hqh25")

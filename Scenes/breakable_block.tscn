@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://ci262vkiiuj28"]
+
+[ext_resource type="Script" uid="uid://b0d8ueu7ryocx" path="res://breakable_block.gd" id="1_2cmiy"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hqh25"]
+size = Vector2(16, 16)
+
+[node name="BreakableBlock" type="StaticBody2D" unique_id=1866290251]
+collision_layer = 8
+script = ExtResource("1_2cmiy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=554420322]
+position = Vector2(4, -4)
+shape = SubResource("RectangleShape2D_hqh25")
+
+[node name="BlockArea" type="Area2D" parent="." unique_id=1541706711]
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BlockArea" unique_id=1709844493]
+position = Vector2(4, -4)
+shape = SubResource("RectangleShape2D_hqh25")
+
+[connection signal="body_entered" from="BlockArea" to="." method="_on_block_area_body_entered"]
+[connection signal="body_exited" from="BlockArea" to="." method="_on_block_area_body_exited"]

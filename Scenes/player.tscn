@@ -6,7 +6,7 @@
 size = Vector2(8, 14)
 
 [node name="Player" type="CharacterBody2D" unique_id=720876995]
-collision_mask = 2
+collision_mask = 10
 floor_constant_speed = true
 floor_snap_length = 8.0
 script = ExtResource("1_v0iea")
@@ -15,9 +15,13 @@ script = ExtResource("1_v0iea")
 shape = SubResource("RectangleShape2D_eesb3")
 
 [node name="PlayerArea" type="Area2D" parent="." unique_id=2034149377]
+collision_layer = 0
+collision_mask = 5
 
-[node name="PlayerCollision2" type="CollisionShape2D" parent="PlayerArea" unique_id=184400106]
+[node name="PlayerCollision" type="CollisionShape2D" parent="PlayerArea" unique_id=52498318]
 shape = SubResource("RectangleShape2D_eesb3")
 
 [connection signal="area_entered" from="PlayerArea" to="." method="_on_player_area_area_entered"]
 [connection signal="area_exited" from="PlayerArea" to="." method="_on_player_area_area_exited"]
+[connection signal="body_entered" from="PlayerArea" to="." method="_on_player_area_body_entered"]
+[connection signal="body_exited" from="PlayerArea" to="." method="_on_player_area_body_exited"]

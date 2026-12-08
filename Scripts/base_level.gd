@@ -16,8 +16,7 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	if LevelManager.level_transition:
 		for i in 4:
-			float_limits[i] = lerpf(float_limits[i], LevelManager.room_bounds[i], 0.3)
-		print(roundi(float_limits[0]))
+			float_limits[i] = lerpf(float_limits[i], LevelManager.room_bounds[i], 0.2)
 		$Player/Camera2D.limit_left = roundi(float_limits[0])
 		$Player/Camera2D.limit_right = roundi(float_limits[1])
 		$Player/Camera2D.limit_top = roundi(float_limits[2])
@@ -42,8 +41,10 @@ func _process(_delta: float) -> void:
 				if LevelManager.player_dead:
 					LevelManager.player_dead = false
 					return
-				float_limits[0] = round($Player.position.x) - 200
-				float_limits[1] = round($Player.position.x) + 200
+				if LevelManager.room_entered_dir == "Left":
+					float_limits[1] = round($Player.position.x) + 200
+				if LevelManager.room_entered_dir == "Right":
+					float_limits[0] = round($Player.position.x) - 200
 				#float_limits[2] = round($Player.position.y) - 115
 				#float_limits[3] = round($Player.position.y) + 115
 

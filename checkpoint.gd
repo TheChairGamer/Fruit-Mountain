@@ -1,6 +1,6 @@
 extends Area2D
 
-@export_enum("Left", "Right") var dir = "Left"
+@export_enum("Left", "Right", "Up", "Down") var dir = "Left"
 @export var current_room: RoomArea
 
 func _process(_delta: float) -> void:
