@@ -19,6 +19,8 @@ var current_effect = "none"
 
 var jumped: bool = false
 
+var idle_time: float = 0
+
 var outside_delta: float
 
 func _ready() -> void:
@@ -70,9 +72,13 @@ func _physics_process(delta: float) -> void:
 			CollectableManager.player_last_position.append(position)
 	
 	dir = Input.get_axis("Left", "Right")
-	if dir != facing and current_state == "walk" and current_effect == "starfruit":
-		LevelManager.can_break_blocks = false
-		current_effect = "none"
+	if dir == 0 and current_effect == "starfruit":
+		idle_time += delta
+		if idle_time > 0.25:
+			LevelManager.can_break_blocks = false
+			current_effect = "none"
+	else:
+		idle_time = 0
 	if dir != 0:
 		facing = dir
 	
@@ -207,6 +213,7 @@ func jump(delta):
 	current_state = "fall"
 
 func dead():
+	current_effect = "none"
 	velocity = Vector2.ZERO
 	coyote_jump = 0
 	buffer_jump = 0
@@ -258,10 +265,11 @@ func star_dash(delta):
 	current_state = "fall"
 
 func super_springed(delta):
+	current_effect = "none"
 	LevelManager.can_break_blocks = true
 	velocity.x = 0
 	velocity.y = -jump_height * 1.5 * delta
-	if LevelManager.level_transition:
+	if LevelManager.level_transition or is_on_ceiling():
 		LevelManager.can_break_blocks = false
 		current_state = "fall"
 	move_and_slide()
