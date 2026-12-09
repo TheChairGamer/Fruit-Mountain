@@ -4,9 +4,9 @@ extends StaticBody2D
 
 func _process(_delta: float) -> void:
 	if start_on:
-		set_collision_layer_value(5, !LevelManager.red_blocks_on)
-	else:
 		set_collision_layer_value(5, LevelManager.red_blocks_on)
+	else:
+		set_collision_layer_value(5, !LevelManager.red_blocks_on)
 	if get_collision_layer_value(5):
 		modulate = Color(1.0, 1.0, 1.0, 1.0)
 	else:

@@ -4,10 +4,10 @@ class_name Player
 var dir: float = 0
 var facing: float = 1
 
-var walk_speed: float = 110
-var run_speed: float = 140
-var gravity: float = 10
-var jump_height: float = 185
+var walk_speed: float = 6600
+var run_speed: float = 8400
+var gravity: float = 600
+var jump_height: float = 11100
 
 var max_coyote_jump = 8
 var coyote_jump = 0
@@ -19,9 +19,14 @@ var current_effect = "none"
 
 var jumped: bool = false
 
+var outside_delta: float
+
 func _ready() -> void:
 	LevelManager.checkpoint_pos = position
 	set_collectable_length()
+
+func _process(delta: float) -> void:
+	outside_delta = delta
 
 func _physics_process(delta: float) -> void:
 	if coyote_jump > 0:
@@ -38,19 +43,21 @@ func _physics_process(delta: float) -> void:
 		LevelManager.can_break_blocks = true
 		if is_on_floor():
 			LevelManager.can_break_blocks = false
-			gravity = 10
+			gravity = 600
 			current_effect = "none"
 	if current_effect == "kiwi":
 		LevelManager.can_break_blocks = true
 		if is_on_floor():
 			LevelManager.can_break_blocks = false
-			gravity = 10
+			gravity = 600
 			current_effect = "none"
 	if current_effect == "starfruit":
 		LevelManager.can_break_blocks = true
 		if !Input.is_action_pressed("Run") and is_on_floor():
 			LevelManager.can_break_blocks = false
 			current_effect = "none"
+	
+	print(current_effect)
 	
 	set_collision_mask_value(4, !LevelManager.can_break_blocks)
 	
@@ -63,7 +70,7 @@ func _physics_process(delta: float) -> void:
 			CollectableManager.player_last_position.append(position)
 	
 	dir = Input.get_axis("Left", "Right")
-	if dir != facing:
+	if dir != facing and current_state == "walk" and current_effect == "starfruit":
 		LevelManager.can_break_blocks = false
 		current_effect = "none"
 	if dir != 0:
@@ -73,11 +80,13 @@ func _physics_process(delta: float) -> void:
 		"idle":
 			idle()
 		"walk":
-			walk()
+			walk(delta)
 		"fall":
-			fall()
+			fall(delta)
 		"jump":
-			jump()
+			jump(delta)
+		"super_springed":
+			super_springed(delta)
 	
 	if is_on_floor() and CollectableManager.collectables.size() > 0:
 		if CollectableManager.orange_collect_cooldown < 0:
@@ -102,14 +111,14 @@ func idle():
 	if Input.is_action_just_pressed("Jump"):
 		current_state = "jump"
 
-func walk():
+func walk(delta):
 	if Input.is_action_pressed("Run"):
 		if current_effect == "starfruit":
-			velocity.x = lerp(velocity.x, run_speed * facing * 1.3, 0.75)
+			velocity.x = lerp(velocity.x, run_speed * facing * 1.3 * delta, 0.75)
 		else:
-			velocity.x = lerp(velocity.x, run_speed * facing, 0.75)
+			velocity.x = lerp(velocity.x, run_speed * facing * delta, 0.75)
 	else:
-		velocity.x = lerp(velocity.x, walk_speed * facing, 0.75)
+		velocity.x = lerp(velocity.x, walk_speed * facing * delta, 0.75)
 	move_and_slide()
 	if dir == 0:
 		current_state = "idle"
@@ -119,15 +128,15 @@ func walk():
 	if Input.is_action_just_pressed("Jump"):
 		current_state = "jump"
 
-func fall():
+func fall(delta):
 	if Input.is_action_pressed("Run"):
 		if current_effect == "starfruit":
-			velocity.x = lerp(velocity.x, run_speed * dir * 1.3, 0.75)
+			velocity.x = lerp(velocity.x, run_speed * dir * 1.3 * delta, 0.75)
 		else:
-			velocity.x = lerp(velocity.x, run_speed * dir, 0.75)
+			velocity.x = lerp(velocity.x, run_speed * dir * delta, 0.75)
 	else:
-		velocity.x = lerp(velocity.x, walk_speed * dir, 0.75)
-	velocity.y += gravity
+		velocity.x = lerp(velocity.x, walk_speed * dir * delta, 0.75)
+	velocity.y += gravity * delta
 	move_and_slide()
 	if is_on_floor():
 		if dir == 0:
@@ -179,25 +188,30 @@ func fall():
 			CollectableManager.collectables.remove_at(0)
 			current_state = "star_dash"
 			current_effect = "starfruit"
-			star_dash()
+			star_dash(delta)
 			return
 		buffer_jump = max_buffer_jump
 
-func jump():
+func jump(delta):
 	if current_effect == "banana":
-		velocity.y = -jump_height * 1.5
+		velocity.y = -jump_height * 1.5 * delta
 		current_effect = "none"
+		LevelManager.can_break_blocks = false
 	elif current_effect == "kiwi":
-		gravity = 3
-		velocity.y = -jump_height * 0.75
+		gravity = 180
+		velocity.y = -jump_height * 0.75 * delta
 	else:
-		velocity.y = -jump_height
+		velocity.y = -jump_height * delta
 	move_and_slide()
 	jumped = true
 	current_state = "fall"
 
 func dead():
 	velocity = Vector2.ZERO
+	coyote_jump = 0
+	buffer_jump = 0
+	LevelManager.red_blocks_on = true
+	LevelManager.green_blocks_on = true
 	set_collectable_length()
 	CollectableManager.collectables.clear()
 	await get_tree().create_timer(0.5).timeout
@@ -206,7 +220,6 @@ func dead():
 	position = LevelManager.checkpoint_pos
 
 func dash():
-	var constant_velocity = velocity
 	LevelManager.can_break_blocks = true
 	if Input.get_axis("Up", "Down") == -1:
 		velocity.x = 0
@@ -214,11 +227,9 @@ func dash():
 	else:
 		velocity.x = facing * 150
 		velocity.y = 0
-	constant_velocity = velocity
-	for i in 30:
+	for i in 30 * (Engine.get_frames_per_second() / 60):
 		if LevelManager.level_transition:
 			break
-		velocity = constant_velocity
 		move_and_slide()
 		await get_tree().create_timer(0.01).timeout
 	velocity /= 2
@@ -230,20 +241,30 @@ func ground_pound():
 	move_and_slide()
 	await get_tree().create_timer(0.25).timeout
 	velocity.y = 25
-	gravity = 15
+	gravity = 900
 	current_state = "fall"
 
-func star_dash():
+func star_dash(delta):
+	gravity = 600
 	await get_tree().create_timer(0.5).timeout
 	velocity.x = facing * 200
 	velocity.y = 0
-	for i in 30:
+	for i in 30 * (Engine.get_frames_per_second() / 60):
 		if LevelManager.level_transition:
 			break
 		move_and_slide()
 		await get_tree().create_timer(0.01).timeout
-	velocity.y = -jump_height / 1.5
+	velocity.y = (-jump_height * delta) / 1.5
 	current_state = "fall"
+
+func super_springed(delta):
+	LevelManager.can_break_blocks = true
+	velocity.x = 0
+	velocity.y = -jump_height * 1.5 * delta
+	if LevelManager.level_transition:
+		LevelManager.can_break_blocks = false
+		current_state = "fall"
+	move_and_slide()
 
 func set_collectable_length():
 	CollectableManager.player_last_position.clear()
@@ -256,7 +277,10 @@ func _on_player_area_area_entered(area: Area2D) -> void:
 		dead()
 	if area.is_in_group("SpringPad"):
 		jumped = false
-		velocity.y = -jump_height * 1.5
+		velocity.y = -jump_height * 1.5 * (1.0 / 60.0)
+	if area.is_in_group("SuperSpring"):
+		jumped = false
+		current_state = "super_springed"
 
 func _on_player_area_area_exited(area: Area2D) -> void:
 	if area is RoomArea:
@@ -267,7 +291,6 @@ func _on_player_area_area_exited(area: Area2D) -> void:
 func _on_player_area_body_entered(body: Node2D) -> void:
 	if body.is_in_group("TileMapSecret"):
 		body.modulate.a = 0.5
-
 
 func _on_player_area_body_exited(body: Node2D) -> void:
 	if body.is_in_group("TileMapSecret"):

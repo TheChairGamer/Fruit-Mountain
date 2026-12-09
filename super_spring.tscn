@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://c1axvrh8cypej"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hqh25"]
+size = Vector2(24, 6)
+
+[node name="SuperSpring" type="Area2D" unique_id=382080347 groups=["SuperSpring"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1846281971]
+position = Vector2(4, 0)
+shape = SubResource("RectangleShape2D_hqh25")

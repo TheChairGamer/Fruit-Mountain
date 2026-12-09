@@ -3,8 +3,8 @@ extends Node
 var current_level_scene: Node2D
 var current_room: RoomArea
 
-var red_blocks_on: bool = false
-var green_blocks_on: bool = false
+var red_blocks_on: bool = true
+var green_blocks_on: bool = true
 
 var level_transition: bool = false
 

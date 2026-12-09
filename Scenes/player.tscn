@@ -32,5 +32,3 @@ shape = SubResource("RectangleShape2D_eesb3")
 [connection signal="area_exited" from="PlayerArea" to="." method="_on_player_area_area_exited"]
 [connection signal="body_entered" from="PlayerArea" to="." method="_on_player_area_body_entered"]
 [connection signal="body_exited" from="PlayerArea" to="." method="_on_player_area_body_exited"]
-[connection signal="body_entered" from="ColorBlockArea" to="." method="_on_color_block_area_body_entered"]
-[connection signal="body_exited" from="ColorBlockArea" to="." method="_on_color_block_area_body_exited"]
