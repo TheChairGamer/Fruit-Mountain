@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://chnre52p0rh4b"]
+
+[ext_resource type="PackedScene" uid="uid://t7d4phlblhcm" path="res://Scenes/red_block_on.tscn" id="1_a3l2d"]
+
+[node name="RedBlockOff" unique_id=2136563849 instance=ExtResource("1_a3l2d")]
+collision_layer = 64
+start_on = false

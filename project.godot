@@ -81,6 +81,9 @@ Down={
 2d_physics/layer_2="Solids"
 2d_physics/layer_3="Secret Solids"
 2d_physics/layer_4="Breakable Block"
+2d_physics/layer_5="Red Blocks"
+2d_physics/layer_6="Green Blocks"
+2d_physics/layer_7="Color Blocks"
 
 [physics]
 

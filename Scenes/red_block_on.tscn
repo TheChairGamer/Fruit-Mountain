@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://t7d4phlblhcm"]
+
+[ext_resource type="Script" uid="uid://b4piaoddg6v6k" path="res://red_block_on.gd" id="1_bflts"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hqh25"]
+size = Vector2(8, 8)
+
+[node name="RedBlockOn" type="StaticBody2D" unique_id=2136563849]
+collision_layer = 80
+collision_mask = 0
+script = ExtResource("1_bflts")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=765793501]
+shape = SubResource("RectangleShape2D_hqh25")

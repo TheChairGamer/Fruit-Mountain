@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://bfd2eqhggahny"]
+
+[ext_resource type="PackedScene" uid="uid://dyawe3d3lbx3j" path="res://Scenes/green_block_on.tscn" id="1_ikcl1"]
+
+[node name="GreenBlockOff" unique_id=871222547 instance=ExtResource("1_ikcl1")]
+collision_layer = 64
+start_on = false

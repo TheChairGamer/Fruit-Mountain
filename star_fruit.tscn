@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://dh36o8nik6l8i"]
+
+[ext_resource type="Script" uid="uid://c23caidogck4d" path="res://star_fruit.gd" id="1_cyku4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hqh25"]
+size = Vector2(14, 14)
+
+[node name="StarFruit" type="Area2D" unique_id=795630697]
+script = ExtResource("1_cyku4")
+metadata/_custom_type_script = "uid://cebj4r5leer5i"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=757446924]
+shape = SubResource("RectangleShape2D_hqh25")

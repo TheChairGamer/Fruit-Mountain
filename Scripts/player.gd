@@ -46,6 +46,11 @@ func _physics_process(delta: float) -> void:
 			LevelManager.can_break_blocks = false
 			gravity = 10
 			current_effect = "none"
+	if current_effect == "starfruit":
+		LevelManager.can_break_blocks = true
+		if !Input.is_action_pressed("Run") and is_on_floor():
+			LevelManager.can_break_blocks = false
+			current_effect = "none"
 	
 	set_collision_mask_value(4, !LevelManager.can_break_blocks)
 	
@@ -58,6 +63,9 @@ func _physics_process(delta: float) -> void:
 			CollectableManager.player_last_position.append(position)
 	
 	dir = Input.get_axis("Left", "Right")
+	if dir != facing:
+		LevelManager.can_break_blocks = false
+		current_effect = "none"
 	if dir != 0:
 		facing = dir
 	
@@ -96,7 +104,10 @@ func idle():
 
 func walk():
 	if Input.is_action_pressed("Run"):
-		velocity.x = lerp(velocity.x, run_speed * facing, 0.75)
+		if current_effect == "starfruit":
+			velocity.x = lerp(velocity.x, run_speed * facing * 1.3, 0.75)
+		else:
+			velocity.x = lerp(velocity.x, run_speed * facing, 0.75)
 	else:
 		velocity.x = lerp(velocity.x, walk_speed * facing, 0.75)
 	move_and_slide()
@@ -110,7 +121,10 @@ func walk():
 
 func fall():
 	if Input.is_action_pressed("Run"):
-		velocity.x = lerp(velocity.x, run_speed * dir, 0.75)
+		if current_effect == "starfruit":
+			velocity.x = lerp(velocity.x, run_speed * dir * 1.3, 0.75)
+		else:
+			velocity.x = lerp(velocity.x, run_speed * dir, 0.75)
 	else:
 		velocity.x = lerp(velocity.x, walk_speed * dir, 0.75)
 	velocity.y += gravity
@@ -149,6 +163,23 @@ func fall():
 			CollectableManager.collectables.remove_at(0)
 			current_state = "jump"
 			current_effect = "kiwi"
+			return
+		if !$ColorBlockArea.has_overlapping_bodies():
+			if CollectableManager.collectables.size() > 0 and CollectableManager.collectables[0] is RedApple:
+				CollectableManager.collectables.remove_at(0)
+				LevelManager.red_blocks_on = !LevelManager.red_blocks_on
+				current_state = "jump"
+				return
+			if CollectableManager.collectables.size() > 0 and CollectableManager.collectables[0] is GreenApple:
+				CollectableManager.collectables.remove_at(0)
+				LevelManager.green_blocks_on = !LevelManager.green_blocks_on
+				current_state = "jump"
+				return
+		if CollectableManager.collectables.size() > 0 and CollectableManager.collectables[0] is StarFruit:
+			CollectableManager.collectables.remove_at(0)
+			current_state = "star_dash"
+			current_effect = "starfruit"
+			star_dash()
 			return
 		buffer_jump = max_buffer_jump
 
@@ -202,6 +233,18 @@ func ground_pound():
 	gravity = 15
 	current_state = "fall"
 
+func star_dash():
+	await get_tree().create_timer(0.5).timeout
+	velocity.x = facing * 200
+	velocity.y = 0
+	for i in 30:
+		if LevelManager.level_transition:
+			break
+		move_and_slide()
+		await get_tree().create_timer(0.01).timeout
+	velocity.y = -jump_height / 1.5
+	current_state = "fall"
+
 func set_collectable_length():
 	CollectableManager.player_last_position.clear()
 	for i in CollectableManager.player_last_pos_size:
@@ -224,6 +267,7 @@ func _on_player_area_area_exited(area: Area2D) -> void:
 func _on_player_area_body_entered(body: Node2D) -> void:
 	if body.is_in_group("TileMapSecret"):
 		body.modulate.a = 0.5
+
 
 func _on_player_area_body_exited(body: Node2D) -> void:
 	if body.is_in_group("TileMapSecret"):
