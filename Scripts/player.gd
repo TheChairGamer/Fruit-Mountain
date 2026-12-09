@@ -21,8 +21,7 @@ var jumped: bool = false
 
 func _ready() -> void:
 	LevelManager.checkpoint_pos = position
-	for i in CollectableManager.player_last_pos_size:
-		CollectableManager.player_last_position.append(position)
+	set_collectable_length()
 
 func _physics_process(delta: float) -> void:
 	if coyote_jump > 0:
@@ -167,6 +166,8 @@ func jump():
 	current_state = "fall"
 
 func dead():
+	velocity = Vector2.ZERO
+	set_collectable_length()
 	CollectableManager.collectables.clear()
 	await get_tree().create_timer(0.5).timeout
 	LevelManager.player_dead = true
@@ -184,6 +185,8 @@ func dash():
 		velocity.y = 0
 	constant_velocity = velocity
 	for i in 30:
+		if LevelManager.level_transition:
+			break
 		velocity = constant_velocity
 		move_and_slide()
 		await get_tree().create_timer(0.01).timeout
@@ -199,11 +202,17 @@ func ground_pound():
 	gravity = 15
 	current_state = "fall"
 
+func set_collectable_length():
+	CollectableManager.player_last_position.clear()
+	for i in CollectableManager.player_last_pos_size:
+		CollectableManager.player_last_position.append(position)
+
 func _on_player_area_area_entered(area: Area2D) -> void:
 	if area.is_in_group("Spike"):
 		current_state = "dead"
 		dead()
 	if area.is_in_group("SpringPad"):
+		jumped = false
 		velocity.y = -jump_height * 1.5
 
 func _on_player_area_area_exited(area: Area2D) -> void:
