@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://ckt758oaw4i5g"]
+
+[ext_resource type="Script" uid="uid://0x34skmkhdfa" path="res://ui.gd" id="1_fyqef"]
+
+[node name="CanvasLayer" type="CanvasLayer" unique_id=238280497]
+script = ExtResource("1_fyqef")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=509827185]
+custom_minimum_size = Vector2(280, 24)
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 244.0
+offset_top = -211.0
+offset_right = -3.0
+grow_horizontal = 2
+grow_vertical = 0
+color = Color(0.47788018, 0.47788012, 0.47788012, 1)
+
+[node name="DialogueBox" type="RichTextLabel" parent="ColorRect" unique_id=1792920551]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 15.0
+offset_top = 15.0
+offset_right = -16.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/normal_font_size = 32
+bbcode_enabled = true
+visible_characters = 0
+visible_ratio = 0.0

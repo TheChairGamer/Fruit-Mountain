@@ -36,10 +36,18 @@ func _physics_process(delta: float) -> void:
 	if buffer_jump > 0:
 		buffer_jump -= 1
 	
+	if LevelManager.level_cutscene > 0:
+		current_state = "fall"
+		LevelManager.level_cutscene -= delta
+		return
+	
 	if LevelManager.level_transition:
+		$Animation.pause()
 		if LevelManager.room_entered_dir == "Up":
 			current_state = "jump"
 		return
+	else:
+		$Animation.play()
 	
 	if current_effect == "tomato":
 		LevelManager.can_break_blocks = true
@@ -58,8 +66,6 @@ func _physics_process(delta: float) -> void:
 		if !Input.is_action_pressed("Run") and is_on_floor():
 			LevelManager.can_break_blocks = false
 			current_effect = "none"
-	
-	print(current_effect)
 	
 	set_collision_mask_value(4, !LevelManager.can_break_blocks)
 	
@@ -80,6 +86,7 @@ func _physics_process(delta: float) -> void:
 	else:
 		idle_time = 0
 	if dir != 0:
+		$Animation.flip_h = dir == -1
 		facing = dir
 	
 	match current_state:
@@ -107,6 +114,7 @@ func _physics_process(delta: float) -> void:
 		CollectableManager.orange_collect_cooldown = CollectableManager.max_orange_collect_cooldown
 
 func idle():
+	play_animation("idle")
 	velocity.x = lerp(velocity.x, 0.0, 0.75)
 	move_and_slide()
 	if dir != 0:
@@ -118,6 +126,8 @@ func idle():
 		current_state = "jump"
 
 func walk(delta):
+	play_animation("walk")
+	$Animation.speed_scale = abs(velocity.x / (walk_speed / 1.5 * delta))
 	if Input.is_action_pressed("Run"):
 		if current_effect == "starfruit":
 			velocity.x = lerp(velocity.x, run_speed * facing * 1.3 * delta, 0.75)
@@ -135,6 +145,10 @@ func walk(delta):
 		current_state = "jump"
 
 func fall(delta):
+	if velocity.y < 0:
+		play_animation("jump")
+	else:
+		play_animation("fall")
 	if Input.is_action_pressed("Run"):
 		if current_effect == "starfruit":
 			velocity.x = lerp(velocity.x, run_speed * dir * 1.3 * delta, 0.75)
@@ -228,6 +242,9 @@ func dead():
 
 func dash():
 	LevelManager.can_break_blocks = true
+	velocity = Vector2.ZERO
+	move_and_slide()
+	await get_tree().create_timer(0.25).timeout
 	if Input.get_axis("Up", "Down") == -1:
 		velocity.x = 0
 		velocity.y = -150
@@ -274,6 +291,10 @@ func super_springed(delta):
 		current_state = "fall"
 	move_and_slide()
 
+func play_animation(animation):
+	if animation != $Animation.animation:
+		$Animation.play(animation)
+
 func set_collectable_length():
 	CollectableManager.player_last_position.clear()
 	for i in CollectableManager.player_last_pos_size:
@@ -292,7 +313,7 @@ func _on_player_area_area_entered(area: Area2D) -> void:
 
 func _on_player_area_area_exited(area: Area2D) -> void:
 	if area is RoomArea:
-		if position.y > LevelManager.room_bounds[3]:
+		if position.y > LevelManager.room_bounds[3] and LevelManager.level_cutscene <= 0:
 			current_state = "dead"
 			dead()
 

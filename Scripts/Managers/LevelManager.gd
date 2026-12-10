@@ -8,6 +8,9 @@ var green_blocks_on: bool = true
 
 var level_transition: bool = false
 
+var level_cutscene: float = 3
+var intro_cutscene_done: bool = false
+
 var checkpoint_pos: Vector2
 
 var player_dead: bool = false

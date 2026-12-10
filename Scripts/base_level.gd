@@ -12,6 +12,8 @@ func _ready() -> void:
 	$Player/Camera2D.limit_bottom = LevelManager.room_bounds[3]
 	for i in 4:
 		float_limits.append(LevelManager.room_bounds[i])
+	await get_tree().create_timer(0.5).timeout
+	$Intro.play("intro")
 
 func _process(_delta: float) -> void:
 	if LevelManager.level_transition:

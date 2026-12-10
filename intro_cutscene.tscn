@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://bd36awx0tmu0v"]
+
+[ext_resource type="Script" uid="uid://dwevjvca23lrq" path="res://intro_cutscene.gd" id="1_rlq26"]
+[ext_resource type="Texture2D" uid="uid://qony82go63yj" path="res://Platform.png" id="2_pcp2w"]
+[ext_resource type="Texture2D" uid="uid://bj46ivjkx7egi" path="res://Player.png" id="3_b82mh"]
+[ext_resource type="PackedScene" uid="uid://ckt758oaw4i5g" path="res://ui.tscn" id="4_b82mh"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hqh25"]
+size = Vector2(6, 14)
+
+[node name="IntroCutscene" type="Node2D" unique_id=1744255431]
+script = ExtResource("1_rlq26")
+
+[node name="CutscenePlayer" type="CharacterBody2D" parent="." unique_id=445979825]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CutscenePlayer" unique_id=409866337]
+shape = SubResource("RectangleShape2D_hqh25")
+
+[node name="Platform" type="Sprite2D" parent="CutscenePlayer" unique_id=579979208]
+position = Vector2(0, 3)
+texture = ExtResource("2_pcp2w")
+
+[node name="PlayerSprite" type="Sprite2D" parent="CutscenePlayer" unique_id=533274110]
+position = Vector2(0, -1)
+texture = ExtResource("3_b82mh")
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1132108298]
+zoom = Vector2(4, 4)
+
+[node name="UI" parent="." unique_id=1682230881 instance=ExtResource("4_b82mh")]
+dialouges = Array[String](["Alright, this is it [wave amp=50][color=darkblue]Kyle[/color][/wave]", "Uh huh.", "Remember, no funny bussiness", "Totally :)", "Like no messing around on our brand new [wave amp=50][color=yellow]VCP[/color][/wave]", "Right, no messing around on the [wave amp=50][color=yellow]very cool platform[/color][/wave]", "I guess...", "Well anyways, I'll be in contact if you need anything, got it?", "Yep"])
+speaker = Array[String](["boss", "player", "boss", "player", "boss", "player", "boss", "boss ", "player"])
+normal_cutscene = true
