@@ -13,11 +13,9 @@ func _process(_delta: float) -> void:
 
 func _on_block_area_body_entered(body: Node2D) -> void:
 	if body is Player and blueberry_count >= needed_blueberries:
-		for i in CollectableManager.collectables.size():
-			print(i)
-			if CollectableManager.collectables[i - 1] is BlueBerry:
-				CollectableManager.collectables[i - 1].queue_free()
-				CollectableManager.collectables.remove_at(i - 1)
-				i -= 1
+		for i in range(CollectableManager.collectables.size() - 1, -1, -1):
+			if CollectableManager.collectables[i] is BlueBerry:
+				CollectableManager.collectables[i].queue_free()
+				CollectableManager.collectables.remove_at(i)
 			
 		queue_free()

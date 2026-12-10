@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://du42m6biggobr"]
+
+[ext_resource type="Script" uid="uid://bgwf6xilbwijb" path="res://lemon.gd" id="1_wgtlm"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hqh25"]
+size = Vector2(14, 14)
+
+[node name="Lemon" type="Area2D" unique_id=214647145]
+script = ExtResource("1_wgtlm")
+metadata/_custom_type_script = "uid://cebj4r5leer5i"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1990586355]
+shape = SubResource("RectangleShape2D_hqh25")

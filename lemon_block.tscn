@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://bq3t3eo1ssv2t"]
+
+[ext_resource type="Script" uid="uid://bbmcxygygbo1r" path="res://lemon_block.gd" id="1_jmp6t"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hqh25"]
+size = Vector2(16, 16)
+
+[node name="LemonBlock" type="StaticBody2D" unique_id=1120284851]
+collision_layer = 256
+collision_mask = 0
+script = ExtResource("1_jmp6t")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1574866460]
+shape = SubResource("RectangleShape2D_hqh25")
+
+[node name="BlockArea" type="Area2D" parent="." unique_id=87575692]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BlockArea" unique_id=964943175]
+shape = SubResource("RectangleShape2D_hqh25")
+
+[node name="Label" type="Label" parent="." unique_id=433427411]
+offset_left = -8.0
+offset_top = -8.0
+offset_right = 8.0
+offset_bottom = 15.0
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 1

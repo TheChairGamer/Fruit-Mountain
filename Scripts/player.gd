@@ -231,8 +231,12 @@ func jump(delta):
 		velocity.y = -jump_height * 0.75 * delta
 	else:
 		velocity.y = -jump_height * delta
-	if CollectableManager.collectables.size() > 0 and CollectableManager.collectables[0] is BlueBerry:
+	
+	if CollectableManager.collectables.size() > 0 and CollectableManager.collectables[0] is Lemon:
 		CollectableManager.collectables.remove_at(0)
+	else:
+		if CollectableManager.collectables.size() > 0 and CollectableManager.collectables[0] is BlueBerry:
+			CollectableManager.collectables.remove_at(0)
 	
 	move_and_slide()
 	jumped = true
