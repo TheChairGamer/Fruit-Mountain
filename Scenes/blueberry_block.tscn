@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://divtpqkbucmmt"]
+
+[ext_resource type="Script" uid="uid://b7rayasi01fe1" path="res://blueberry_block.gd" id="1_0y8r8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hqh25"]
+size = Vector2(16, 16)
+
+[node name="BlueberryBlock" type="StaticBody2D" unique_id=748770885]
+collision_layer = 128
+collision_mask = 0
+script = ExtResource("1_0y8r8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1651617602]
+shape = SubResource("RectangleShape2D_hqh25")
+
+[node name="BlockArea" type="Area2D" parent="." unique_id=146262233]
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BlockArea" unique_id=1518187617]
+shape = SubResource("RectangleShape2D_hqh25")
+
+[node name="Label" type="Label" parent="." unique_id=1526312013]
+offset_left = -8.0
+offset_top = -8.0
+offset_right = 8.0
+offset_bottom = 15.0
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 1
+
+[connection signal="body_entered" from="BlockArea" to="." method="_on_block_area_body_entered"]

@@ -90,6 +90,7 @@ Dialogue={
 2d_physics/layer_5="Red Blocks"
 2d_physics/layer_6="Green Blocks"
 2d_physics/layer_7="Color Blocks"
+2d_physics/layer_8="Blueberry Block"
 
 [physics]
 

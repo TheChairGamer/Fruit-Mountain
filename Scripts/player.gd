@@ -38,10 +38,12 @@ func _physics_process(delta: float) -> void:
 	if buffer_jump > 0:
 		buffer_jump -= 1
 	
-	if LevelManager.level_cutscene > 0:
+	if LevelManager.level_cutscene > 0 and !LevelManager.debug:
 		current_state = "fall"
 		LevelManager.level_cutscene -= delta
 		return
+	if LevelManager.debug:
+		visible = true
 	
 	if LevelManager.level_transition:
 		$Animation.pause()
@@ -229,6 +231,9 @@ func jump(delta):
 		velocity.y = -jump_height * 0.75 * delta
 	else:
 		velocity.y = -jump_height * delta
+	if CollectableManager.collectables.size() > 0 and CollectableManager.collectables[0] is BlueBerry:
+		CollectableManager.collectables.remove_at(0)
+	
 	move_and_slide()
 	jumped = true
 	current_state = "fall"

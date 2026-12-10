@@ -31,8 +31,8 @@ func _process(delta: float) -> void:
 		start_pos.x = lerp(start_pos.x, target_position.x, 0.4)
 		start_pos.y = lerp(start_pos.y, target_position.y, 0.4)
 	else:
-		start_pos.x = lerp(start_pos.x, real_start_pos.x, 0.1)
-		start_pos.y = lerp(start_pos.y, real_start_pos.y, 0.1)
+		start_pos.x = lerp(start_pos.x, real_start_pos.x, 0.2)
+		start_pos.y = lerp(start_pos.y, real_start_pos.y, 0.2)
 		if is_equal_approx(start_pos.x, real_start_pos.x) and is_equal_approx(start_pos.y, real_start_pos.y):
 			set_collision_mask_value(1, true)
 

@@ -4,6 +4,7 @@ extends Node2D
 var float_limits: Array = []
 
 func _ready() -> void:
+	$Player.visible = false
 	while LevelManager.room_bounds == []:
 		await get_tree().create_timer(0.01).timeout
 	$Player/Camera2D.limit_left = LevelManager.room_bounds[0]

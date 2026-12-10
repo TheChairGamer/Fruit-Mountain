@@ -10,6 +10,7 @@ var level_transition: bool = false
 
 var level_cutscene: float = 3
 var intro_cutscene_done: bool = false
+var debug: bool = true
 
 var checkpoint_pos: Vector2
 
