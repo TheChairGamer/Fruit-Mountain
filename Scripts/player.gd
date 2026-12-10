@@ -23,6 +23,8 @@ var idle_time: float = 0
 
 var outside_delta: float
 
+var after_image_counter: int = 0
+
 func _ready() -> void:
 	LevelManager.checkpoint_pos = position
 	set_collectable_length()
@@ -50,18 +52,21 @@ func _physics_process(delta: float) -> void:
 		$Animation.play()
 	
 	if current_effect == "tomato":
+		create_afterimage(Color(0.969, 0.297, 0.0, 1.0), 5)
 		LevelManager.can_break_blocks = true
 		if is_on_floor():
 			LevelManager.can_break_blocks = false
 			gravity = 600
 			current_effect = "none"
 	if current_effect == "kiwi":
+		create_afterimage(Color(0.0, 0.312, 0.024, 1.0), 5)
 		LevelManager.can_break_blocks = true
 		if is_on_floor():
 			LevelManager.can_break_blocks = false
 			gravity = 600
 			current_effect = "none"
 	if current_effect == "starfruit":
+		create_afterimage(Color(1.0, 1.0, 0.42, 1.0), 5)
 		LevelManager.can_break_blocks = true
 		if !Input.is_action_pressed("Run") and is_on_floor():
 			LevelManager.can_break_blocks = false
@@ -100,6 +105,8 @@ func _physics_process(delta: float) -> void:
 			jump(delta)
 		"super_springed":
 			super_springed(delta)
+	
+	after_image_counter += 1
 	
 	if is_on_floor() and CollectableManager.collectables.size() > 0:
 		if CollectableManager.orange_collect_cooldown < 0:
@@ -252,6 +259,7 @@ func dash():
 		velocity.x = facing * 150
 		velocity.y = 0
 	for i in 30 * (Engine.get_frames_per_second() / 60):
+		create_afterimage(Color(0.42, 1.0, 0.42, 1.0), 5)
 		if LevelManager.level_transition:
 			break
 		move_and_slide()
@@ -286,6 +294,7 @@ func super_springed(delta):
 	LevelManager.can_break_blocks = true
 	velocity.x = 0
 	velocity.y = -jump_height * 1.5 * delta
+	create_afterimage(Color(0.633, 0.523, 1.0, 1.0), 5)
 	if LevelManager.level_transition or is_on_ceiling():
 		LevelManager.can_break_blocks = false
 		current_state = "fall"
@@ -299,6 +308,16 @@ func set_collectable_length():
 	CollectableManager.player_last_position.clear()
 	for i in CollectableManager.player_last_pos_size:
 		CollectableManager.player_last_position.append(position)
+
+func create_afterimage(color: Color, every_frame: int):
+	if after_image_counter % every_frame == 0:
+		var after_image = $Animation.duplicate()
+		after_image.position = position
+		after_image.modulate = color
+		after_image.z_index -= 10
+		get_tree().current_scene.add_child(after_image)
+		await get_tree().create_timer(0.1).timeout
+		after_image.queue_free()
 
 func _on_player_area_area_entered(area: Area2D) -> void:
 	if area.is_in_group("Spike"):
